@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XAVIERS PROXY LMAOO</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #111827;
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      padding: 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: #0f172a;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .search-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      white-space: nowrap;
+      color: #22c55e;
+    }
+
+    form {
+      display: flex;
+      gap: 10px;
+      flex: 1;
+    }
+
+    input {
+      flex: 1;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: none;
+      font-size: 16px;
+      outline: none;
+    }
+
+    button {
+      padding: 14px 18px;
+      border: none;
+      border-radius: 12px;
+      background: #22c55e;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #16a34a;
+    }
+
+    .content {
+      flex: 1;
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .welcome,
+    .notice {
+      background: #1f2937;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .notice a {
+      color: #86efac;
+    }
+
+    .results-frame {
+      width: 100%;
+      height: calc(100vh - 180px);
+      border: none;
+      border-radius: 16px;
+      background: white;
+      display: none;
+    }
+
+    .status {
+      margin: 12px 0 0;
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+
+    .small-link {
+      color: #86efac;
+      text-decoration: none;
+    }
+
+    .small-link:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 700px) {
+      .search-wrap {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .logo {
+        text-align: center;
+      }
+
+      form {
+        flex-direction: column;
+      }
+
+      button {
+        width: 100%;
+      }
+
+      .results-frame {
+        height: calc(100vh - 240px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="search-wrap">
+      <div class="logo">XAVIERS PROXY LMAOO</div>
+
+      <form id="searchForm">
+        <input
+          id="searchInput"
+          type="text"
+          name="q"
+          placeholder="Search with DuckDuckGo..."
+          required
+        />
+        <button type="submit">Search</button>
+      </form>
+    </div>
+    <div class="search-wrap">
+      <div class="status" id="statusText">
+        Enter a search and results will try to load below.
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="welcome" id="welcomeBox">
+      <h2 style="margin-top:0;">Welcome to XAVIERS PROXY LMAOO</h2>
+      <p>
+        This version keeps your search UI on your own site and loads the result view below.
+        If DuckDuckGo blocks embedding in your browser, use the fallback link that appears.
+      </p>
+    </div>
+
+    <div class="notice" id="fallbackBox" style="display:none;">
+      If the embedded results do not load, tap here:
+      <a id="fallbackLink" class="small-link" href="#" target="_blank" rel="noopener noreferrer">
+        Open results directly in DuckDuckGo
+      </a>
+    </div>
+
+    <iframe id="resultsFrame" class="results-frame" title="Search Results"></iframe>
+  </div>
+
+  <script>
+    const form = document.getElementById("searchForm");
+    const input = document.getElementById("searchInput");
+    const frame = document.getElementById("resultsFrame");
+    const statusText = document.getElementById("statusText");
+    const fallbackBox = document.getElementById("fallbackBox");
+    const fallbackLink = document.getElementById("fallbackLink");
+    const welcomeBox = document.getElementById("welcomeBox");
+
+    function runSearch(query) {
+      const trimmed = query.trim();
+      if (!trimmed) return;
+
+      const searchUrl = "https://duckduckgo.com/html/?q=" + encodeURIComponent(trimmed);
+
+      const newUrl = window.location.pathname + "?q=" + encodeURIComponent(trimmed);
+      window.history.replaceState({}, "", newUrl);
+
+      document.title = trimmed + " - XAVIERS PROXY LMAOO";
+      statusText.textContent = 'Showing results for: "' + trimmed + '"';
+      fallbackLink.href = searchUrl;
+      fallbackBox.style.display = "block";
+      welcomeBox.style.display = "none";
+
+      frame.style.display = "block";
+      frame.src = searchUrl;
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      runSearch(input.value);
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get("q");
+    if (q) {
+      input.value = q;
+      runSearch(q);
+    }
+  </script>
+</body>
+</html>
